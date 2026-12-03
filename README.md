@@ -40,14 +40,14 @@ The example is a fictional product ("ShopApp", "Atlas"), not a real system.
 
 This skill is in the [claude-skills](https://github.com/rifqioe/claude-skills) marketplace.
 
-Claude Code, inside a session:
+From a terminal (PowerShell, Terminal, bash), for Claude Code and the desktop app's Code tab:
 
-```
-/plugin marketplace add rifqioe/claude-skills
-/plugin install architecture-to-simple-flow@claude-skills
+```bash
+claude plugin marketplace add rifqioe/claude-skills
+claude plugin install architecture-to-simple-flow@claude-skills
 ```
 
-Or in one step: `/plugin install architecture-to-simple-flow --marketplace rifqioe/claude-skills`.
+On Windows, if `claude` is not recognized, use `& "$HOME\.local\bin\claude.exe"` instead of `claude`. Inside a Claude Code session in the terminal, the same works as `/plugin marketplace add rifqioe/claude-skills` and `/plugin install architecture-to-simple-flow@claude-skills` (not in PowerShell, and not in the desktop app, where `/plugin` opens only the official marketplace). More detail: [claude-skills install guide](https://github.com/rifqioe/claude-skills#install).
 
 Claude apps (claude.ai, desktop): Customize > Plugins > Add > Add marketplace, enter `rifqioe/claude-skills`, then install `architecture-to-simple-flow`.
 
