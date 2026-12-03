@@ -1,0 +1,389 @@
+{
+ "title": "How Shop Search answers a query",
+ "summary": "From what the customer types to the packages and help they see, in one request.",
+ "source": "Shop Search HLD v3",
+ "zones": [
+  {
+   "id": "user",
+   "name": "Customer"
+  },
+  {
+   "id": "core",
+   "name": "Our search platform"
+  },
+  {
+   "id": "data",
+   "name": "Data & learning"
+  },
+  {
+   "id": "ext",
+   "name": "Other systems"
+  }
+ ],
+ "groups": [
+  {
+   "id": "g_app",
+   "role": "Customer app",
+   "zone": "user",
+   "kind": "actor",
+   "short": "App",
+   "line": "Customer types"
+  },
+  {
+   "id": "g_gate",
+   "role": "Secure entry",
+   "zone": "core",
+   "short": "Entry",
+   "line": "Checks who asks"
+  },
+  {
+   "id": "g_search",
+   "role": "Search Engine",
+   "zone": "core",
+   "hero": true,
+   "short": "Search",
+   "line": "Understand + find"
+  },
+  {
+   "id": "g_ai",
+   "role": "AI understanding",
+   "zone": "core",
+   "short": "Understand",
+   "line": "LLM + embedding"
+  },
+  {
+   "id": "g_cat",
+   "role": "Package catalog",
+   "zone": "data",
+   "kind": "store",
+   "short": "Catalog",
+   "line": "Packages, kept fresh"
+  },
+  {
+   "id": "g_learn",
+   "role": "Learning from clicks",
+   "zone": "data",
+   "kind": "queue",
+   "short": "Learn",
+   "line": "Ranks improve nightly"
+  },
+  {
+   "id": "g_faq",
+   "role": "Help articles",
+   "zone": "ext",
+   "kind": "external",
+   "short": "Help",
+   "line": "FAQ answers"
+  },
+  {
+   "id": "g_chat",
+   "role": "Chat assistant",
+   "zone": "ext",
+   "kind": "external",
+   "short": "Chat",
+   "line": "Hands off to chat"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "app",
+   "role": "Customer app",
+   "code": "ShopApp",
+   "group": "g_app",
+   "kind": "actor",
+   "sources": [
+    "S1",
+    "S2"
+   ]
+  },
+  {
+   "id": "gw",
+   "role": "Secure entry",
+   "code": "Kong Gateway",
+   "group": "g_gate",
+   "chips": [
+    "WAF",
+    "OAuth2"
+   ],
+   "sources": [
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+   ]
+  },
+  {
+   "id": "isy",
+   "role": "Search Engine",
+   "code": "Atlas",
+   "group": "g_search",
+   "hero": true,
+   "chips": [
+    "spelling",
+    "cache"
+   ],
+   "sources": [
+    "S7",
+    "S8",
+    "S9",
+    "S34"
+   ]
+  },
+  {
+   "id": "qu",
+   "role": "Query understanding",
+   "code": "Gemini Flash",
+   "group": "g_ai",
+   "chips": [
+    "intent",
+    "embedding"
+   ],
+   "sources": [
+    "S10",
+    "S11"
+   ]
+  },
+  {
+   "id": "route",
+   "role": "Short or long query?",
+   "group": "g_search",
+   "kind": "decision",
+   "chips": [
+    "<4 words: hybrid"
+   ],
+   "sources": [
+    "S12"
+   ]
+  },
+  {
+   "id": "ret",
+   "role": "Keyword + meaning search",
+   "code": "OpenSearch",
+   "group": "g_search",
+   "kind": "store",
+   "chips": [
+    "BM25",
+    "k-NN"
+   ],
+   "sources": [
+    "S13",
+    "S14"
+   ]
+  },
+  {
+   "id": "rank",
+   "role": "Ranking",
+   "code": "Ranker",
+   "group": "g_search",
+   "chips": [
+    "RRF",
+    "LTR"
+   ],
+   "sources": [
+    "S15",
+    "S16",
+    "S17"
+   ]
+  },
+  {
+   "id": "chk",
+   "role": "Good enough?",
+   "group": "g_search",
+   "kind": "decision",
+   "chips": [
+    "threshold"
+   ],
+   "sources": [
+    "S18",
+    "S19",
+    "S35"
+   ]
+  },
+  {
+   "id": "cat",
+   "role": "Package catalog",
+   "code": "Aurora",
+   "group": "g_cat",
+   "kind": "store",
+   "chips": [
+    "CDC",
+    "Kafka"
+   ],
+   "sources": [
+    "S21",
+    "S22",
+    "S23",
+    "S24"
+   ]
+  },
+  {
+   "id": "learn",
+   "role": "Learning from clicks",
+   "code": "SageMaker",
+   "group": "g_learn",
+   "kind": "queue",
+   "chips": [
+    "events",
+    "nightly"
+   ],
+   "sources": [
+    "S25",
+    "S26",
+    "S27"
+   ]
+  },
+  {
+   "id": "faq",
+   "role": "Help articles",
+   "code": "Vertex AI Search",
+   "group": "g_faq",
+   "kind": "external",
+   "sources": [
+    "S20"
+   ]
+  },
+  {
+   "id": "chat",
+   "role": "Chat assistant",
+   "code": "Nova",
+   "group": "g_chat",
+   "kind": "external",
+   "sources": [
+    "S28"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "app",
+   "to": "gw",
+   "label": "sends query",
+   "glabel": "asks",
+   "step": 1,
+   "kind": "main"
+  },
+  {
+   "from": "gw",
+   "to": "isy",
+   "label": "checked request",
+   "step": 2,
+   "kind": "main",
+   "glabel": "checked"
+  },
+  {
+   "from": "isy",
+   "to": "qu",
+   "label": "new query",
+   "glabel": "understand it",
+   "step": 3,
+   "kind": "main"
+  },
+  {
+   "from": "isy",
+   "to": "route",
+   "label": "cached: skip LLM",
+   "kind": "alt",
+   "general": false
+  },
+  {
+   "from": "qu",
+   "to": "route",
+   "label": "intent + vector",
+   "glabel": "meaning",
+   "step": 4,
+   "kind": "main"
+  },
+  {
+   "from": "route",
+   "to": "ret",
+   "label": "hybrid or semantic",
+   "step": 5,
+   "kind": "main"
+  },
+  {
+   "from": "ret",
+   "to": "rank",
+   "label": "candidates",
+   "step": 6,
+   "kind": "main"
+  },
+  {
+   "from": "rank",
+   "to": "chk",
+   "label": "top results",
+   "step": 7,
+   "kind": "main"
+  },
+  {
+   "from": "chk",
+   "to": "app",
+   "label": "results",
+   "glabel": "packages + help",
+   "step": 8,
+   "kind": "return"
+  },
+  {
+   "from": "chk",
+   "to": "qu",
+   "label": "low: rephrase x1",
+   "kind": "alt"
+  },
+  {
+   "from": "isy",
+   "to": "faq",
+   "label": "FAQ question",
+   "glabel": "help question",
+   "kind": "alt"
+  },
+  {
+   "from": "chk",
+   "to": "chat",
+   "label": "no match: chat",
+   "glabel": "no match",
+   "kind": "alt"
+  },
+  {
+   "from": "cat",
+   "to": "ret",
+   "label": "changes indexed",
+   "glabel": "keeps fresh",
+   "kind": "async"
+  },
+  {
+   "from": "app",
+   "to": "learn",
+   "label": "clicks, buys",
+   "kind": "async",
+   "general": false
+  },
+  {
+   "from": "learn",
+   "to": "rank",
+   "label": "new rank model",
+   "glabel": "better ranking",
+   "kind": "async"
+  }
+ ],
+ "dropped": [
+  {
+   "source": "S29",
+   "why": "monitoring, not part of the request"
+  },
+  {
+   "source": "S30",
+   "why": "tracing, not part of the request"
+  },
+  {
+   "source": "S31",
+   "why": "secrets handling, infrastructure"
+  },
+  {
+   "source": "S32",
+   "why": "network plumbing"
+  },
+  {
+   "source": "S33",
+   "why": "replicas: availability detail, same role"
+  }
+ ]
+}
