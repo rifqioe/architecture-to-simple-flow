@@ -1,0 +1,15 @@
+{
+  "name": "architecture-to-simple-flow",
+  "version": "1.0.0",
+  "description": "Turn a big, complicated architecture diagram (HLD, LLD, topology, network, data flow, sequence, draw.io, Mermaid, PlantUML, a screenshot or PDF page) into a small readable flow in two modes, General (plain role names) and Detail (real names with their role, like \"Atlas (Search Engine)\"), delivered as a whiteboard, a shareable page, a slide flow or Mermaid. Use whenever the user shares or mentions an HLD, topology or architecture picture and wants it simpler, explained to non-technical people, summarised, redrawn, put in a deck or on a board, even if they never say \"simplify\".",
+  "author": {
+    "name": "rifqioe",
+    "url": "https://github.com/rifqioe"
+  },
+  "homepage": "https://github.com/rifqioe/architecture-to-simple-flow",
+  "repository": "https://github.com/rifqioe/architecture-to-simple-flow",
+  "license": "MIT",
+  "keywords": [
+    "skill"
+  ]
+}

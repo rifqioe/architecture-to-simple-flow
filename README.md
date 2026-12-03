@@ -36,7 +36,24 @@ The example is a fictional product ("ShopApp", "Atlas"), not a real system.
 
 ## Install
 
-### Claude Code
+### From the marketplace (recommended)
+
+This skill is in the [claude-skills](https://github.com/rifqioe/claude-skills) marketplace.
+
+Claude Code, inside a session:
+
+```
+/plugin marketplace add rifqioe/claude-skills
+/plugin install architecture-to-simple-flow@claude-skills
+```
+
+Or in one step: `/plugin install architecture-to-simple-flow --marketplace rifqioe/claude-skills`.
+
+Claude apps (claude.ai, desktop): Customize > Plugins > Add > Add marketplace, enter `rifqioe/claude-skills`, then install `architecture-to-simple-flow`.
+
+### Manual
+
+#### Claude Code
 
 ```bash
 git clone https://github.com/rifqioe/architecture-to-simple-flow ~/.claude/skills/architecture-to-simple-flow
@@ -46,7 +63,7 @@ For one project only, clone into `.claude/skills/architecture-to-simple-flow` in
 
 To get it together with [product-story-deck](https://github.com/rifqioe/product-story-deck) and [figma-to-html-prototype](https://github.com/rifqioe/figma-to-html-prototype), use the install script in product-story-deck.
 
-### Claude apps (claude.ai, desktop)
+#### Claude apps (claude.ai, desktop)
 
 Download this repo as a ZIP (Code > Download ZIP) and upload it under Settings > Capabilities > Skills.
 
